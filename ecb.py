@@ -169,9 +169,9 @@ class User(Person):
     def take_loan(self):
         if admin.loan_feature_enabled:
                 try:
-                    loan_amount = float(input("> Enter loan amount: "))
+                    loan_amount = float(input("> Enter your loan amount: "))
                     if loan_amount < 0:
-                        raise ValueError("Loan amount must be positive.")
+                        raise ValueError("Loan amount must be in positive.")
                     if loan_amount <= bank.money:
                         if loan_amount <= (self.user_data[self.current_user_email]['balance'] * 2):
                             self.user_data[self.current_user_email]['balance'] += loan_amount
@@ -182,11 +182,11 @@ class User(Person):
                         else:
                             raise ValueError("Loan exceeds allowed limit.")
                     else:
-                        print("Bank has insufficient funds.")
+                        print("Bank has insufficient funds at this time.")
                 except ValueError as e:
                     print(f"Error: {e}")
         else:
-            print("!!! Loan feature is disabled by admin.")
+            print("!!! Loan feature is disabled by the admin.")
         
     def apply_interest(self):
             balance = self.user_data[self.current_user_email]['balance']
