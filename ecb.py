@@ -215,10 +215,10 @@ class Bank:
 def main():
     while True:
         print("\n******** Ecb Bank ********")
-        print("1. User Options")
-        print("2. Admin Options")
+        print("1. User Option's")
+        print("2. Admin Option's")
         print("3. Create User Account")
-        print("4. Bank Reports")
+        print("4. Bank Report's")
         print("5. Quit")
         choice = input("Enter your choice: ")
         
@@ -231,7 +231,7 @@ def main():
         elif choice == "4":
             report.generate_report(user)
         elif choice == "5":
-            print("Thank you for using Ecb Bank!")
+            print("Thank you for Trusting Ecb Bank!")
             break
         else:
             print("Invalid choice! Please try again.")
@@ -307,8 +307,6 @@ def handle_admin_options():
                 else:
                     print("Invalid choice! Please try again.")
         
-
-
 if __name__ == "__main__":
     admin = Admin()
     user = User()
